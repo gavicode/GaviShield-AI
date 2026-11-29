@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/cover.png" alt="agent-mcp-guard · Verde Terminal cover" width="100%" />
+</p>
+
 # agent-mcp-guard
 
 **Português** | [English](README.md)
