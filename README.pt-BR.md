@@ -6,7 +6,7 @@
 
 **Português** | [English](README.md)
 
-[![CI](https://github.com/gavicoding/agent-mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicoding/agent-mcp-guard/actions/workflows/ci.yml)
+[![CI](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Sem dependências](https://img.shields.io/badge/Depend%C3%AAncias-Zero-22c55e)
 ![OWASP Agentic Top 10](https://img.shields.io/badge/OWASP-Agentic_Top_10-0ea5e9)
@@ -14,7 +14,7 @@
 
 **Confira os agentes de IA e os servidores MCP do seu computador antes que eles façam algo que você não pediu.** Um comando lê as configurações do Claude, Cursor, VS Code, Windsurf, Codex, Gemini e outros, liga cada servidor MCP para ver o que ele realmente oferece e explica, em português claro, o que é arriscado e como resolver. Sem dependências e sem enviar nada para fora do seu computador.
 
-🌐 **[Testar no navegador (roda 100% na sua máquina)](https://gavicoding.github.io/agent-mcp-guard/)**
+🌐 **[Testar no navegador (roda 100% na sua máquina)](https://gavicode.github.io/agent-mcp-guard/)**
 
 ![Painel web do agent-mcp-guard](docs/screenshot.png)
 
@@ -36,12 +36,12 @@ São 25 regras, ligadas ao OWASP Top 10 for Agentic Applications, ao MITRE ATLAS
 ## Instalação
 
 ```bash
-pipx install git+https://github.com/gavicoding/agent-mcp-guard
+pipx install git+https://github.com/gavicode/agent-mcp-guard
 # ou, sem instalar nada de forma permanente:
-uvx --from git+https://github.com/gavicoding/agent-mcp-guard agent-mcp-guard scan --system --lang pt
+uvx --from git+https://github.com/gavicode/agent-mcp-guard agent-mcp-guard scan --system --lang pt
 ```
 
-No Windows também dá para baixar o `agent-mcp-guard.exe` na [versão mais recente](https://github.com/gavicoding/agent-mcp-guard/releases/latest).
+No Windows também dá para baixar o `agent-mcp-guard.exe` na [versão mais recente](https://github.com/gavicode/agent-mcp-guard/releases/latest).
 
 ## Como usar
 
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gavicoding/agent-mcp-guard@v1
+      - uses: gavicode/agent-mcp-guard@v1
         with:
           path: "."
           lang: "pt"
@@ -122,4 +122,4 @@ node tests/test_web_engine.mjs
 
 Os testes sobem um servidor MCP falso para provar que uma descrição de ferramenta alterada aparece como rug pull crítico.
 
-Licença MIT. Feito por [Gabriel Souza (@gavicoding)](https://gavicoding.github.io/).
+Licença MIT. Feito por [Gabriel Souza (@gavicode)](https://gavicode.github.io/).

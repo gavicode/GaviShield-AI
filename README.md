@@ -6,7 +6,7 @@
 
 [Português](README.pt-BR.md) | **English**
 
-[![CI](https://github.com/gavicoding/agent-mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicoding/agent-mcp-guard/actions/workflows/ci.yml)
+[![CI](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e)
 ![OWASP Agentic Top 10](https://img.shields.io/badge/OWASP-Agentic_Top_10-0ea5e9)
@@ -14,7 +14,7 @@
 
 **Check the AI agents and MCP servers on your machine before they check you.** One command reads the configs of Claude, Cursor, VS Code, Windsurf, Codex, Gemini and others, starts each MCP server to see what it really advertises, and tells you in plain words what is risky and how to fix it. No dependencies, nothing leaves your computer.
 
-🌐 **[Try it in the browser (runs 100% locally)](https://gavicoding.github.io/agent-mcp-guard/)**
+🌐 **[Try it in the browser (runs 100% locally)](https://gavicode.github.io/agent-mcp-guard/)**
 
 ![agent-mcp-guard interactive web workbench](docs/screenshot.png)
 
@@ -36,12 +36,12 @@
 ## Install
 
 ```bash
-pipx install git+https://github.com/gavicoding/agent-mcp-guard
+pipx install git+https://github.com/gavicode/agent-mcp-guard
 # or, without installing anything permanently:
-uvx --from git+https://github.com/gavicoding/agent-mcp-guard agent-mcp-guard scan --system
+uvx --from git+https://github.com/gavicode/agent-mcp-guard agent-mcp-guard scan --system
 ```
 
-Windows users can also download `agent-mcp-guard.exe` from the [latest release](https://github.com/gavicoding/agent-mcp-guard/releases/latest).
+Windows users can also download `agent-mcp-guard.exe` from the [latest release](https://github.com/gavicode/agent-mcp-guard/releases/latest).
 
 ## Use
 
@@ -91,7 +91,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gavicoding/agent-mcp-guard@v1
+      - uses: gavicode/agent-mcp-guard@v1
         with:
           path: "."
           fail-on: "high"
@@ -121,4 +121,4 @@ node tests/test_web_engine.mjs
 
 Tests start a tiny fake MCP server to prove that a changed tool description is reported as a critical rug pull.
 
-MIT License. Built by [Gabriel Souza (@gavicoding)](https://gavicoding.github.io/).
+MIT License. Built by [Gabriel Souza (@gavicode)](https://gavicode.github.io/).

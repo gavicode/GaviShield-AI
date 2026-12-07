@@ -154,7 +154,7 @@ def render_sarif(report: ScanReport, lang: str = "en") -> str:
                     "driver": {
                         "name": "agent-mcp-guard",
                         "version": report.version,
-                        "informationUri": "https://github.com/gavicoding/agent-mcp-guard",
+                        "informationUri": "https://github.com/gavicode/agent-mcp-guard",
                         "rules": rules_arr,
                     }
                 },

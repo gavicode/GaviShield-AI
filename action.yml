@@ -1,6 +1,6 @@
 name: "agent-mcp-guard Security Scan"
 description: "Zero-dependency audit of AI agent configs and MCP servers with SARIF upload support and SHA-256 rug-pull verification."
-author: "Gabriel Souza (@gavicoding)"
+author: "Gabriel Souza (@gavicode)"
 
 branding:
   icon: "shield"
