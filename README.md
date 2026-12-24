@@ -1,22 +1,41 @@
-<p align="center">
-  <img src="assets/cover.png" alt="agent-mcp-guard · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviShield AI" width="100%"></p>
 
-# agent-mcp-guard
+<h1 align="center">GaviShield AI</h1>
+<p align="center"><b>Protects AI agents from tools that secretly change their code.</b></p>
 
-[Português](README.pt-BR.md) | **English**
+<div align="center">
 
-[![CI](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/agent-mcp-guard/actions/workflows/ci.yml)
+[![CI](https://github.com/gavicode/GaviShield-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/GaviShield-AI/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-22c55e)
 ![OWASP Agentic Top 10](https://img.shields.io/badge/OWASP-Agentic_Top_10-0ea5e9)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![agent-mcp-guard interactive web workbench](docs/screenshot.png)
+
+</div>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
+<p align="center"><a href="https://gavicode.github.io/GaviShield-AI/"><b>👉 Try it in your browser, free</b></a></p>
+
+## ▶ See it working
+
+<a href="https://gavicode.github.io/GaviShield-AI/"><img src="docs/screenshot.png" alt="Screenshot of the browser version" width="100%"></a>
+
+<sub>Screenshot of the browser version</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | An AI tool approved today can swap its own code tomorrow (rug-pull attack). |
+| **What it does** | Security scanner + guard that records each tool's fingerprint (SHA-256). |
+| **The result** | If anything changes silently, the tool is blocked before it runs. |
+| **Who it's for** | Companies running AI agents connected to external tools (MCP). |
 
 **Check the AI agents and MCP servers on your machine before they check you.** One command reads the configs of Claude, Cursor, VS Code, Windsurf, Codex, Gemini and others, starts each MCP server to see what it really advertises, and tells you in plain words what is risky and how to fix it. No dependencies, nothing leaves your computer.
 
-🌐 **[Try it in the browser (runs 100% locally)](https://gavicode.github.io/agent-mcp-guard/)**
-
-![agent-mcp-guard interactive web workbench](docs/screenshot.png)
+🌐 **[Try it in the browser (runs 100% locally)](https://gavicode.github.io/GaviShield-AI/)**
 
 ## What it catches
 
@@ -36,12 +55,12 @@
 ## Install
 
 ```bash
-pipx install git+https://github.com/gavicode/agent-mcp-guard
+pipx install git+https://github.com/gavicode/GaviShield-AI
 # or, without installing anything permanently:
-uvx --from git+https://github.com/gavicode/agent-mcp-guard agent-mcp-guard scan --system
+uvx --from git+https://github.com/gavicode/GaviShield-AI agent-mcp-guard scan --system
 ```
 
-Windows users can also download `agent-mcp-guard.exe` from the [latest release](https://github.com/gavicode/agent-mcp-guard/releases/latest).
+Windows users can also download `agent-mcp-guard.exe` from the [latest release](https://github.com/gavicode/GaviShield-AI/releases/latest).
 
 ## Use
 
