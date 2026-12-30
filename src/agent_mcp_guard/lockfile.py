@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from .configload import load_config_text
 from .models import Finding, Severity
@@ -156,7 +157,7 @@ def build_lock_entries(root: Path, files: list[Path], label: Callable[[Path], st
     for file_path in sorted(files):
         try:
             raw = file_path.read_text(encoding="utf-8")
-        except Exception:
+        except (OSError, UnicodeDecodeError):
             continue
         data = load_config_text(file_path, raw)
         if data is None:

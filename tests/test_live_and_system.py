@@ -130,6 +130,43 @@ class TestLiveHttp(unittest.TestCase):
         self.assertTrue(res.ok, res.error)
         self.assertEqual(res.tools[0]["name"], "search")
 
+    def test_configured_headers_do_not_follow_a_redirect_to_another_address(self):
+        seen = []
+
+        class Other(BaseHTTPRequestHandler):
+            def do_GET(self):  # noqa: N802
+                seen.append(self.headers.get("Authorization"))
+                self.send_response(200)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        other = HTTPServer(("127.0.0.1", 0), Other)
+
+        class Redirect(Other):
+            def do_POST(self):  # noqa: N802
+                self.rfile.read(int(self.headers["Content-Length"]))
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{other.server_port}/mcp")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+        srv = HTTPServer(("127.0.0.1", 0), Redirect)
+        for s in (srv, other):
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+        try:
+            cfg = {"url": f"http://127.0.0.1:{srv.server_port}/mcp", "headers": {"Authorization": "Bearer example"}}
+            res = probe_server("web", cfg, timeout=10)
+        finally:
+            for s in (srv, other):
+                s.shutdown()
+                s.server_close()
+        self.assertFalse(res.ok)
+        self.assertIn("redirect to another address refused", res.error)
+        self.assertEqual(seen, [])
+
     def test_unauthorized_http_is_reported(self):
         class Deny(BaseHTTPRequestHandler):
             def do_POST(self):  # noqa: N802

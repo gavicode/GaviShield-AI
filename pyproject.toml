@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-mcp-guard"
-version = "1.1.0"
+version = "1.1.1"
 description = "Zero-dependency security scanner and SHA-256 rug-pull guard for AI agent configs and MCP servers."
 readme = "README.md"
 license = {text = "MIT"}
@@ -49,3 +49,10 @@ agent-mcp-guard = "agent_mcp_guard.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

@@ -523,7 +523,7 @@
           tool: {
             driver: {
               name: "agent-mcp-guard",
-              version: "1.1.0",
+              version: "1.1.1",
               rules: RULE_CATALOG.map((r) => ({
                 id: r.id,
                 shortDescription: { text: r.en },

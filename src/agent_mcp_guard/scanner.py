@@ -5,19 +5,20 @@ from __future__ import annotations
 import base64
 import json
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
+from .configload import load_config_text
 from .i18n import mask_secret_text
 from .lockfile import (
     extract_servers,
-    normalize_server,
     extract_tools,
     is_mcp_config_path,
     is_mcp_tools_path,
+    normalize_server,
     verify_lockfile,
 )
-from .configload import load_config_text
 from .models import Finding, ScanReport, Severity
 from .policy import check_settings
 from .rules import RULES
@@ -543,7 +544,7 @@ def _scan_mcp_json(rel_path: str, file_path: Path, text: str) -> list[Finding]:
                         evidence=f"Server '{srv_name}' connects over plaintext non-local HTTP ({url}).",
                     )
                 )
-            if "0.0.0.0" in url or "0.0.0.0" in joined:
+            if "0.0.0.0" in url or "0.0.0.0" in joined:  # nosec B104 - looks for it, does not bind
                 findings.append(
                     Finding(
                         rule_id="AMG011",
