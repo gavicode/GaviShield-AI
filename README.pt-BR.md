@@ -60,7 +60,7 @@ pipx install git+https://github.com/gavicode/GaviShield-AI
 uvx --from git+https://github.com/gavicode/GaviShield-AI agent-mcp-guard scan --system --lang pt
 ```
 
-No Windows também dá para baixar o `agent-mcp-guard.exe` na [versão mais recente](https://github.com/gavicode/GaviShield-AI/releases/latest).
+Para usar em Windows sem Python, gere o `.exe` a partir do código: `pip install pyinstaller` e depois `pyinstaller --onefile --name agent-mcp-guard --paths src tools/exe_entry.py`.
 
 ## Como usar
 
@@ -110,7 +110,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: gavicode/agent-mcp-guard@v1
+      - uses: gavicode/GaviShield-AI@main # or pin a commit
         with:
           path: "."
           lang: "pt"

@@ -8,8 +8,9 @@ Codex CLI (config.toml) and VS Code (settings.json).
 from __future__ import annotations
 
 import re
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from .models import Finding, Severity
 from .rules import RULES

@@ -12,11 +12,12 @@ import os
 import queue
 import re
 import shutil
-import subprocess
+import subprocess  # nosec B404 - --live starts the servers of the user's own config
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from typing import Any
@@ -126,7 +127,7 @@ def _probe_stdio(name: str, cfg: dict[str, Any], timeout: float, env_base: dict[
     cwd = cfg.get("cwd") if isinstance(cfg.get("cwd"), str) and os.path.isdir(str(cfg.get("cwd"))) else None
     creation = subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0  # type: ignore[attr-defined]
     try:
-        proc = subprocess.Popen(
+        proc = subprocess.Popen(  # nosec B603 - no shell, argument list, opt-in with --live
             [exe, *resolved_args],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
@@ -141,7 +142,6 @@ def _probe_stdio(name: str, cfg: dict[str, Any], timeout: float, env_base: dict[
     lines: queue.Queue[bytes | None] = queue.Queue()
 
     def reader() -> None:
-        assert proc.stdout is not None
         try:
             for raw in iter(lambda: proc.stdout.readline(MAX_LINE), b""):
                 lines.put(raw)
@@ -153,7 +153,6 @@ def _probe_stdio(name: str, cfg: dict[str, Any], timeout: float, env_base: dict[
     deadline = time.monotonic() + timeout
 
     def send(m: dict[str, Any]) -> None:
-        assert proc.stdin is not None
         proc.stdin.write((json.dumps(m) + "\n").encode("utf-8"))
         proc.stdin.flush()
 
@@ -232,6 +231,25 @@ def _parse_http_body(body: bytes, content_type: str, want_id: int) -> Any:
     raise RuntimeError("no JSON-RPC answer in HTTP response")
 
 
+def _origin(url: str) -> tuple[str, str | None, int | None]:
+    parts = urllib.parse.urlsplit(url)
+    return parts.scheme, parts.hostname, parts.port or {"http": 80, "https": 443}.get(parts.scheme)
+
+
+class _SameOriginRedirect(urllib.request.HTTPRedirectHandler):
+    """The headers of the config carry the user's token, and urllib repeats them on a redirect.
+    A redirect to another scheme, host or port is refused, so the token never leaves the server it is for."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        if _origin(newurl) != _origin(req.full_url):
+            fp.close()
+            raise RuntimeError("redirect to another address refused, so the configured headers are not sent there")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameOriginRedirect)
+
+
 def _probe_http(name: str, cfg: dict[str, Any], timeout: float, env_base: dict[str, str]) -> LiveResult:
     url = _resolve(str(cfg.get("url") or ""), env_base)
     if not url:
@@ -251,7 +269,7 @@ def _probe_http(name: str, cfg: dict[str, Any], timeout: float, env_base: dict[s
         h = dict(headers)
         h.update(session)
         req = urllib.request.Request(url, data=json.dumps(m).encode("utf-8"), headers=h, method="POST")
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310 - URL comes from the user's own config
+        with _OPENER.open(req, timeout=timeout) as resp:  # http(s) only, checked above
             sid = resp.headers.get("Mcp-Session-Id")
             if sid:
                 session["Mcp-Session-Id"] = sid

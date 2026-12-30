@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.1 (2026-12-29)
+
+- `--live` never sends the headers of your config (they often carry a token) to another address: a redirect to another scheme, host or port is refused. Before, they were repeated there.
+- Python code is checked by ruff and bandit on every change, and the automatic checks use fixed versions of the GitHub actions.
+- The security policy now says that `--live` does use the network, with a private contact and an answer time, and there is a test rule for every change.
+- The READMEs show the right name of the GitHub action and how to build the Windows `.exe`.
+
 ## v1.1.0 (2026-11-26)
 
 - `scan --system`: one command checks the global configs of Claude Desktop, Claude Code, Cursor, Windsurf, VS Code (+ Cline, Roo Code), Codex CLI, Gemini CLI, Zed, Amazon Q, Kiro, LM Studio, opencode and Continue on Windows, macOS and Linux. New `where` command lists the paths.

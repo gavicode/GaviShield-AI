@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .i18n import t_rule, t_ui
-from .models import Finding, ScanReport, Severity
+from .models import ScanReport, Severity
 from .rules import RULES, list_rules
 
 

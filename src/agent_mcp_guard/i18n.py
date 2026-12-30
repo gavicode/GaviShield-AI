@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 UI_STRINGS: dict[str, dict[str, str]] = {
     "en": {
         "report_title": "agent-mcp-guard Security Audit Report",
